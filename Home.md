@@ -5,9 +5,7 @@ MOAAP was designed to identify and track a maximum number of atmospheric phenome
 
 # Usage
 
-The Python function that performs the data-processing, object identification and tracking, and calculates and saves object statistics is called `MultiObjectIdentification`. 
-
-#### **`MultiObjectIdentification(DATA_all, Lon, Lat, Time, dT, Mask, **kwargs)`**
+**`MultiObjectIdentification(DATA_all, Lon, Lat, Time, dT, Mask, **kwargs)`**
 
 `DATA_all` \
     numpay.array [time, lat, lon, variable] \
@@ -75,9 +73,13 @@ mask with dimensions [lat,lon] defining the analysis region as `1` and the backg
     TC_T850min = 285               float - minimum temperature of TC core at 850 hPa [K]
     TC_minBT = 241                 float - minimum average cloud top brightness temperature of TC cloud shield [K]
     MCS_Minsize = 5000             float - minimum size of MCS precipitation area [km^2] 
-    MCS_minPR = 15                 float - minimum precipitation threshold [mm/h]
-    CL_MaxT = 215,                 # minimum brightness temperature in ice shield [K]
-    CL_Area = 40000,               # minimum cloud area size [km2]
-    MCS_minTime = 4                # minimum lifetime of MCS [hours]
-    ):
+    MCS_minPR = 15                 float - minimum threshold for peak precipitation [mm/h]
+    CL_MaxT = 215                  float - brightness temperature has to be lower than this threshold at least once in MCS lifetime[K]
+    CL_Area = 40000                float - MCS cloud shield hast to be larger than this threshold for at least `MCS_minTime` consecutive hours [km^2]
+    MCS_minTime = 4                integer - minimum lifetime of MCS [hours]
+
+
+# Output
+
+The `MultiObjectIdentification` function does not return any results but rather stores the outputs in the `OutputFolder` that can be provided as a keyword (default is the working directory).
 

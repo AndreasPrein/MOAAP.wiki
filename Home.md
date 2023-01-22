@@ -5,5 +5,61 @@ MOAAP was designed to identify and track a maximum number of atmospheric phenome
 
 # Usage
 
+The Python function that performs the data-processing, object identification and tracking, and calculates and saves object statistics is called **MultiObjectIdentification**. 
 
+`MultiObjectIdentification`
+    DATA_all,                      # matrix with data on common grid in the format [time,lat,lon,variable]
+                                   # the variables are 'V850' [m/s], 'U850' [m/s], 'T850' K, 'Q850' g/kg, 
+                                   # 'SLP' [Pa], 'IVTE' [kg m-1 s-1], 'IVTN' [kg m-1 s-1], 'PR' [mm/time], 'BT' [K]]
+                                   # this order must be followed
+    Lon,                           # 2D longitude grid centers
+    Lat,                           # 2D latitude grid spacing
+    Time,                          # datetime vector of data
+    dT,                            # integer - temporal frequency of data [hour]
+    Mask,                          # mask with dimensions [lat,lon] defining analysis region
+    DataName = '',                 # name of the common grid
+    OutputFolder='',               # string containing the output directory path. Default is local directory
+    # minimum precip. obj.
+    SmoothSigmaP = 0,              # Gaussion std for precipitation smoothing
+    Pthreshold = 2,                # precipitation threshold [mm/h]
+    MinTimePR = 4,                 # minimum lifetime of precip. features in hours
+    MinAreaPR = 5000,              # minimum area of precipitation features [km2]
+    # minimum Moisture Stream 
+    MinTimeMS = 9,                 # minimum lifetime for moisture stream [hours]
+    MinAreaMS = 100000,            # mimimum area of moisture stream [km2]
+    MinMSthreshold = 0.13,         # treshold for moisture stream [g*m/g*s]
+    # cyclone tracking
+    MinTimeCY = 12,                # minimum livetime of cyclones [hours]
+    MaxPresAnCY = -8,              # preshure thershold for cyclone anomaly [hPa]
+    # anty cyclone tracking
+    MinTimeACY = 12,               # minimum livetime of anticyclone [hours]
+    MinPresAnACY = 6,              # preshure thershold for anti cyclone anomaly [hPa]
+    # Frontal zones
+    MinAreaFR = 50000,             # mimimum size of frontal zones [km2]
+    front_treshold = 1,            # threshold for masking frontal zones
+    # Cloud tracking setup
+    SmoothSigmaC = 0,              # standard deviation of Gaussian filter for cloud tracking
+    Cthreshold = 241,              # brightness temperature threshold for cloud tracking [K]
+    MinTimeC = 4,                  # mimimum livetime of ice cloud shields [hours]
+    MinAreaC = 40000,              # mimimum area of ice cloud shields [km2]
+    # AR tracking
+    IVTtrheshold = 500,            # Integrated water vapor transport threshold for AR detection [kg m-1 s-1]
+    MinTimeIVT = 9,                # minimum livetime of ARs [hours]
+    AR_MinLen = 2000,              # mimimum length of an AR [km]
+    AR_Lat = 20,                   # AR centroids have to be poeward of this latitude
+    AR_width_lenght_ratio = 2,     # mimimum length to width ratio of AR
+    # TC detection
+    TC_Pmin = 995,                 # mimimum pressure for TC detection [hPa]
+    TC_lat_genesis = 35,           # maximum latitude for TC genesis [absolute degree latitude]
+    TC_lat_max = 60,               # maximum latitude for TC existance [absolute degree latitude]
+    TC_deltaT_core = 0,            # minimum degrees difference between TC core and surrounding [K]
+    TC_T850min = 285,              # minimum temperature of TC core at 850hPa [K]
+    TC_minBT = 241,                # minimum average cloud top brightness temperature [K]
+    # MCs detection
+    MCS_Minsize = 5000,            # minimum size of precipitation area [km2] 
+    MCS_minPR = 15,                 # minimum precipitation threshold [mm/h]
+    CL_MaxT = 215,                 # minimum brightness temperature in ice shield [K]
+    CL_Area = 40000,               # minimum cloud area size [km2]
+    MCS_minTime = 4                # minimum lifetime of MCS [hours]
+    ):
 

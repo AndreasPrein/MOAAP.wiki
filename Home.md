@@ -8,7 +8,9 @@ MOAAP was designed to identify and track a maximum number of atmospheric phenome
 The Python function that performs the data-processing, object identification and tracking, and calculates and saves object statistics is called `MultiObjectIdentification`. 
 
 **`MultiObjectIdentification`**
-    DATA_all,                      # matrix with data on common grid in the format [time,lat,lon,variable]
+
+* `DATA_all`
+matrix with data on common grid in the format [time,lat,lon,variable]
                                    # the variables are 'V850' [m/s], 'U850' [m/s], 'T850' K, 'Q850' g/kg, 
                                    # 'SLP' [Pa], 'IVTE' [kg m-1 s-1], 'IVTN' [kg m-1 s-1], 'PR' [mm/time], 'BT' [K]]
                                    # this order must be followed

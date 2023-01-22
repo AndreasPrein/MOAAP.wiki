@@ -7,25 +7,49 @@ MOAAP was designed to identify and track a maximum number of atmospheric phenome
 
 The Python function that performs the data-processing, object identification and tracking, and calculates and saves object statistics is called `MultiObjectIdentification`. 
 
-**`MultiObjectIdentification`**
+#### **`MultiObjectIdentification(DATA_all, Lon, Lat, Time, dT, Mask, **kwargs)`**
 
-* `DATA_all`\\
-matrix with data on common grid in the format [time,lat,lon,variable]
-                                   # the variables are 'V850' [m/s], 'U850' [m/s], 'T850' K, 'Q850' g/kg, 
-                                   # 'SLP' [Pa], 'IVTE' [kg m-1 s-1], 'IVTN' [kg m-1 s-1], 'PR' [mm/time], 'BT' [K]]
-                                   # this order must be followed
-    Lon,                           # 2D longitude grid centers
-    Lat,                           # 2D latitude grid spacing
-    Time,                          # datetime vector of data
-    dT,                            # integer - temporal frequency of data [hour]
-    Mask,                          # mask with dimensions [lat,lon] defining analysis region
-    DataName = '',                 # name of the common grid
-    OutputFolder='',               # string containing the output directory path. Default is local directory
-    # minimum precip. obj.
-    SmoothSigmaP = 0,              # Gaussion std for precipitation smoothing
-    Pthreshold = 2,                # precipitation threshold [mm/h]
-    MinTimePR = 4,                 # minimum lifetime of precip. features in hours
-    MinAreaPR = 5000,              # minimum area of precipitation features [km2]
+`DATA_all` \
+    numpay.array [time, lat, lon, variable] \
+    the order of variables has to be V850, U850, T850, Q850, SLP, IVTE, IVTN, PR, Tb \
+    - V850 ... 850 hPa zonal windspeed [m/s] \
+    - U850 ... 850 hPa meridional windspeed [m/s] \
+    - T850 ... 850 hPa air temperature [K] \
+    - Q850 ... 850 hPa water vapor mixing ratio [g/kg] \
+    - SLP  ... pressure at sea level [Pa] \
+    - IVTE ... zonal integrated vapor transport [kg m-1 s-1] \
+    - IVTN ... meridional integrated vapor transport [kg m-1 s-1] \
+    - PR   ... precipitation at the surface [mm/time] with time being the temporal resolution of the data (e.g., hour) \
+    - Tb   ... brightness temperature [K]
+
+`Lon`\
+numpay.array [lat, lon]\                
+2D center locations of grid longitudes (must be on a regular grid)
+
+`Lat`\
+numpay.array [lat, lon]\                
+2D center locations of grid latitudes (must be on a regular grid)
+
+`Time`\
+pandas.date_range [time]\
+pandas date_range vector containing time stamps for each time
+
+`dT`\
+integer\
+temporal frequency of data [hours]
+
+`Mask`\
+numpay.array [lat, lon]\      
+mask with dimensions [lat,lon] defining the analysis region as `1` and the background as `0`
+
+****kwargs**
+
+    DataName = ''                  string - name of the processed dataset
+    OutputFolder=''                string  - output directory path
+    SmoothSigmaP = 0               float - standard deviation of Gaussian filter for precipitation smoothing
+    Pthreshold = 2                 float - precipitation threshold [mm/hours]
+    MinTimePR = 4                  integer - minimum lifetime of precipitation features [hours]
+    MinAreaPR = 5000,              float - minimum area of precipitation features [km^2]
     # minimum Moisture Stream 
     MinTimeMS = 9,                 # minimum lifetime for moisture stream [hours]
     MinAreaMS = 100000,            # mimimum area of moisture stream [km2]

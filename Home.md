@@ -9,7 +9,7 @@ The Python function that performs the data-processing, object identification and
 
 **`MultiObjectIdentification`**
 
-* `DATA_all`
+* `DATA_all`\\
 matrix with data on common grid in the format [time,lat,lon,variable]
                                    # the variables are 'V850' [m/s], 'U850' [m/s], 'T850' K, 'Q850' g/kg, 
                                    # 'SLP' [Pa], 'IVTE' [kg m-1 s-1], 'IVTN' [kg m-1 s-1], 'PR' [mm/time], 'BT' [K]]

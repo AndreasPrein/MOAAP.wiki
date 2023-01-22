@@ -49,36 +49,29 @@ mask with dimensions [lat,lon] defining the analysis region as `1` and the backg
     SmoothSigmaP = 0               float - standard deviation of Gaussian filter for precipitation smoothing
     Pthreshold = 2                 float - precipitation threshold [mm/hours]
     MinTimePR = 4                  integer - minimum lifetime of precipitation features [hours]
-    MinAreaPR = 5000,              float - minimum area of precipitation features [km^2]
-    # minimum Moisture Stream 
-    MinTimeMS = 9,                 # minimum lifetime for moisture stream [hours]
-    MinAreaMS = 100000,            # mimimum area of moisture stream [km2]
-    MinMSthreshold = 0.13,         # treshold for moisture stream [g*m/g*s]
-    # cyclone tracking
-    MinTimeCY = 12,                # minimum livetime of cyclones [hours]
-    MaxPresAnCY = -8,              # preshure thershold for cyclone anomaly [hPa]
-    # anty cyclone tracking
-    MinTimeACY = 12,               # minimum livetime of anticyclone [hours]
-    MinPresAnACY = 6,              # preshure thershold for anti cyclone anomaly [hPa]
-    # Frontal zones
-    MinAreaFR = 50000,             # mimimum size of frontal zones [km2]
-    front_treshold = 1,            # threshold for masking frontal zones
-    # Cloud tracking setup
-    SmoothSigmaC = 0,              # standard deviation of Gaussian filter for cloud tracking
-    Cthreshold = 241,              # brightness temperature threshold for cloud tracking [K]
-    MinTimeC = 4,                  # mimimum livetime of ice cloud shields [hours]
-    MinAreaC = 40000,              # mimimum area of ice cloud shields [km2]
-    # AR tracking
-    IVTtrheshold = 500,            # Integrated water vapor transport threshold for AR detection [kg m-1 s-1]
-    MinTimeIVT = 9,                # minimum livetime of ARs [hours]
-    AR_MinLen = 2000,              # mimimum length of an AR [km]
-    AR_Lat = 20,                   # AR centroids have to be poeward of this latitude
-    AR_width_lenght_ratio = 2,     # mimimum length to width ratio of AR
-    # TC detection
-    TC_Pmin = 995,                 # mimimum pressure for TC detection [hPa]
-    TC_lat_genesis = 35,           # maximum latitude for TC genesis [absolute degree latitude]
-    TC_lat_max = 60,               # maximum latitude for TC existance [absolute degree latitude]
-    TC_deltaT_core = 0,            # minimum degrees difference between TC core and surrounding [K]
+    MinAreaPR = 5000               float - minimum area of precipitation features [km^2]
+    MinTimeMS = 9                  integer - minimum lifetime for moisture stream [hours]
+    MinAreaMS = 100000             float - minimum area of moisture stream [km^2]
+    MinMSthreshold = 0.13          float - threshold for moisture stream [g*m/g*s]
+    MinTimeCY = 12                 integer - minimum lifetime of cyclone [hours]
+    MaxPresAnCY = -8               float - pressure threshold for cyclone anomaly [hPa]
+    MinTimeACY = 12                integer - minimum lifetime of anticyclone [hours]
+    MinPresAnACY = 6               float - pressure threshold for anti cyclone anomaly [hPa]
+    MinAreaFR = 50000              float - minimum size of frontal zones [km2]
+    front_treshold = 1             float - frontal parameter threshold for masking frontal zones []
+    SmoothSigmaC = 0               float - standard deviation of Gaussian filter for brightness temperatures []
+    Cthreshold = 241               float - brightness temperature threshold for cloud tracking [K]
+    MinTimeC = 4                   integer - minimum lifetime of ice cloud shields [hours]
+    MinAreaC = 40000               float - minimum area of ice cloud shields [km^2]
+    IVTtrheshold = 500             float - integrated water vapor transport threshold for atmospheric river (AR) detection [kg m-1 s-1]
+    MinTimeIVT = 9                 integer - minimum lifetime of ARs [hours]
+    AR_MinLen = 2000               float - minimum length of an AR [km]
+    AR_Lat = 20                    float - absolute latitude of an AR centroid (ARs have to be poleward of this latitude) [|degrees|]
+    AR_width_lenght_ratio = 2      float - minimum length to width ratio of ARs []
+    TC_Pmin = 995                  float - minimum pressure for tropical cyclone (TC) detection [hPa]
+    TC_lat_genesis = 35            float - maximum latitude (absolute value) for TC genesis [|degree|]
+    TC_lat_max = 60                float - maximum latitude for TC existence [|degree|]
+    TC_deltaT_core = 0,            float - minimum degrees difference between TC core and surrounding [K]
     TC_T850min = 285,              # minimum temperature of TC core at 850hPa [K]
     TC_minBT = 241,                # minimum average cloud top brightness temperature [K]
     # MCs detection

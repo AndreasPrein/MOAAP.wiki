@@ -84,5 +84,7 @@ mask with dimensions [lat,lon] defining the analysis region as `1` and the backg
 The `MultiObjectIdentification` function does not return any results but rather stores the outputs in the `OutputFolder` that can be provided as a keyword (default is the working directory).
 
 The following output files are written:
-* `YYYY``MM`_`DataName`_ObjectMasks_dt-`dT`h_PRTr-`Pthreshold`_PRS-1_ARt-3_ARV-300_CYt-12_FRA-100_CLS-1_CLT-241_CLt-3_CLV-300_IVTTr-500_IVTt-3.nc
+* `YYYY``MM`_`DataName`_ObjectMasks_dt-`dT`h_PRTr-`Pthreshold`_PRS-+`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-'`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.nc
+
+
 

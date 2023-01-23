@@ -1,7 +1,7 @@
 # Introduction
 
 Welcome to the Multi Object Analysis of Atmospheric Phenomenon (MOAAP) wiki!
-MOAAP was designed to identify and track a maximum number of atmospheric phenomena with a minimum set of input variables. The current version is able to identify fronts, mesoscale convective systems, tropical and extratropical cyclones, anticyclones, and atmospheric rivers. All relevant functions are in the [Tracking_Functions.py](https://github.com/AndreasPrein/MOAAP/blob/main/Tracking_Functions.py) python program.
+MOAAP was designed to identify and track a maximum number of atmospheric phenomena with a minimum set of input variables. The current version is able to identify fronts, mesoscale convective systems, tropical and extratropical cyclones, anticyclones, and atmospheric rivers. All relevant functions are in the [Tracking_Functions.py](https://github.com/AndreasPrein/MOAAP/blob/main/Tracking_Functions.py) python program. We currently work on a reference paper that describes the code and exemplifies its usage. This paper will be shared here once it is submitted.
 
 # Usage
 
@@ -119,3 +119,10 @@ PR_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTime
 `YYYYMM`_TCs_tracks.pkl
 
 
+# Important notes
+
+We recommend that the temporal resolution of the input data must be at least 3-hourly for variables related to MCS tracking (brightness temperature and precipitation) and at least 6-hourly for all other variables. Higher temporal resolution will result in better performance of tracking objects. 
+
+The current version of MOAAP only identifies but does not track frontal zones since those are often short-lived, fast moving, skinny features that are hard to track even at hourly output frequencies. Model output at ~10 minute intervals would be needed to follow fronts over time.
+
+Some of the climatological object characteristics have known biases such as high frontal frequencies in areas of complex topography. Those biases are discussed in the MOAAP reference paper that will be shared here once it is submitted.

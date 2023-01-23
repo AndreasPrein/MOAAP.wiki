@@ -89,8 +89,33 @@ The following output files are written:
 \
 `YYYYMM`_`DataName`_ObjectMasks_dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.nc
 
-* NetCDF file that contains all objects (integer labeled masks) and original fields that are thresholded. This file can be used to calculate all phenomena characteristics if the user desires.\
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified anticyclones.\
 \
+ACY_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
 
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified mesoscale cloud fields.\
+\
+Clouds_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified cyclones (tropical and extratropical).\
+\
+CY_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified IVT objects (ARs are a subset of these objects).\
+\
+IVT_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified moisture stream objects. Moisture streams are derived from 850 hPa horizontal moisture flux and can be used as a proxy for identifying ARs if IVT is not available from the model output.\
+\
+MS850_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified mesoscale precipitation areas (MCSs are a subset of these).\
+\
+PR_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+
+
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the tracks (time, lat, lon of pressure center) of all tropical cyclones.\
+\
+`YYYYMM`_TCs_tracks.pkl
 
 

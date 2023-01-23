@@ -84,8 +84,13 @@ mask with dimensions [lat,lon] defining the analysis region as `1` and the backg
 The `MultiObjectIdentification` function does not return any results but rather stores the outputs in the `OutputFolder` that can be provided as a keyword (default is the working directory).
 
 The following output files are written:
-* NetCDF file that contains all objects (integer labeled masks) and original fields that are thresholded
-`YYYYMM`_`DataName`_ObjectMasks_dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-'`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.nc
+
+* NetCDF file that contains all objects (integer labeled masks) and original fields that are thresholded. This file can be used to calculate all phenomena characteristics if the user desires.\
+\
+`YYYYMM`_`DataName`_ObjectMasks_dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.nc
+
+* NetCDF file that contains all objects (integer labeled masks) and original fields that are thresholded. This file can be used to calculate all phenomena characteristics if the user desires.\
+\
 
 
 

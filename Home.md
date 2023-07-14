@@ -120,28 +120,47 @@ The following output files are written:
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified anticyclones.\
 \
-ACY_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
+ACY_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified mesoscale cloud fields.\
 \
-Clouds_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
+Clouds_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified cyclones (tropical and extratropical).\
 \
-CY_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
+CY_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified IVT objects (ARs are a subset of these objects).\
 \
-IVT_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
+IVT_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
 
-* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified moisture stream objects. Moisture streams are derived from 850 hPa horizontal moisture flux and can be used as a proxy for identifying ARs if IVT is not available from the model output.\
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified mid-level cyclones.\
 \
-MS850_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
+CY-z500_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
 
-* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified mesoscale precipitation areas (MCSs are a subset of these).\
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified cut-off low-pressure systems.\
 \
-PR_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
+COL_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
 
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified jet streams.\
+\
+jet_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
+
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified Kelvin waves.\
+\
+Kelvin_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
+
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified inertia gravity waves.\
+\
+IGW_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
+
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified mixed Rossby gravity waves.\
+\
+MRG_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
+
+* [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified eastward propagating gravity waves.\
+\
+Eig0_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the tracks (time, lat, lon of pressure center) of all tropical cyclones.\
 \

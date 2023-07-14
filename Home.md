@@ -3,7 +3,7 @@
 Welcome to the Multi-Object Analysis of Atmospheric Phenomena (MOAAP) wiki!
 MOAAP was designed to identify and track a maximum number of atmospheric phenomena with a minimum set of input variables. The current version is able to identify:
 
-* fronts 
+* fronts \
 (850 hPa temperature, 850 hPa eastward wind speed, 850 hPa northward wind speed)
 * mesoscale convective systems (MCSs) (surface precipitation accumulation, cloud brightness temperature)
 * surface cyclones (sea level pressure)

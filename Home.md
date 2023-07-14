@@ -5,19 +5,28 @@ MOAAP was designed to identify and track a maximum number of atmospheric phenome
 
 * fronts \
 (850 hPa temperature, 850 hPa eastward wind speed, 850 hPa northward wind speed)
-* mesoscale convective systems (MCSs) (surface precipitation accumulation, cloud brightness temperature)
-* surface cyclones (sea level pressure)
-* mid-level cyclones (500 hPa geopotential height)
-* tropical cyclones (sea level pressure, surface precipitation accumulation, 850 hPa temperature, cloud brightness temperature)
-* cut-off lows (500 hPa geopotential height, 850 hPa temperature, 850 hPa eastward wind speed, 850 hPa northward wind speed, eastward wind speed at 200 hPa)
-* anticyclones (sea level pressure)
-* jet streams (eastward wind speed at 200 hPa, northward wind speed at 200 hPa)
-* atmospheric rivers (northward integrated vapor flux, eastward integrated vapor flux)
-* equatorial waves (surface precipitation accumulation)
+* mesoscale convective systems (MCSs) \
+(surface precipitation accumulation, cloud brightness temperature)
+* surface cyclones \
+(sea level pressure)
+* mid-level cyclones \
+(500 hPa geopotential height)
+* tropical cyclones \
+(sea level pressure, surface precipitation accumulation, 850 hPa temperature, cloud brightness temperature)
+* cut-off lows \
+(500 hPa geopotential height, 850 hPa temperature, 850 hPa eastward wind speed, 850 hPa northward wind speed, eastward wind speed at 200 hPa)
+* anticyclones \
+(sea level pressure)
+* jet streams \
+(eastward wind speed at 200 hPa, northward wind speed at 200 hPa)
+* atmospheric rivers \
+(northward integrated vapor flux, eastward integrated vapor flux)
+* equatorial waves \
+(surface precipitation accumulation)
 
 The variables in brackets indicate the necessary fields for identifying the phenomena. All input variables must have the same temporal and spatial resolution and the dimensions must be [time, lat, lon]. MOAAP is not able to track phenomena on irregular grids.
 
-All relevant functions are in the [Tracking_Functions.py](https://github.com/AndreasPrein/MOAAP/blob/main/Tracking_Functions.py) python program. We currently work on a reference paper that describes the code and exemplifies its usage. A pre-print of the paper can be accessed [here](https://www.authorea.com/users/489196/articles/621516-the-multi-scale-interactions-of-atmospheric-phenomenon-in-extreme-and-mean-precipitation).
+All relevant functions are in the [Tracking_Functions.py](https://github.com/AndreasPrein/MOAAP/blob/main/Tracking_Functions.py) Python program. We currently work on a reference paper that describes the code and exemplifies its usage. A pre-print of the paper can be accessed [here](https://www.authorea.com/users/489196/articles/621516-the-multi-scale-interactions-of-atmospheric-phenomenon-in-extreme-and-mean-precipitation).
 
 # Usage
 

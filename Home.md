@@ -1,24 +1,26 @@
 # Introduction
 
-Welcome to the Multi Object Analysis of Atmospheric Phenomena (MOAAP) wiki!
-MOAAP was designed to identify and track a maximum number of atmospheric phenomena with a minimum set of input variables. The current version is able to identify fronts, mesoscale convective systems, tropical and extratropical cyclones, anticyclones, and atmospheric rivers. All relevant functions are in the [Tracking_Functions.py](https://github.com/AndreasPrein/MOAAP/blob/main/Tracking_Functions.py) python program. We currently work on a reference paper that describes the code and exemplifies its usage. This paper will be shared here once it is submitted.
+Welcome to the Multi-Object Analysis of Atmospheric Phenomena (MOAAP) wiki!
+MOAAP was designed to identify and track a maximum number of atmospheric phenomena with a minimum set of input variables. The current version is able to identify:
+
+* fronts (850 hPa temperature, 850 hPa eastward wind speed, 850 hPa northward wind speed)
+* mesoscale convective systems (MCSs) (surface precipitation accumulation, cloud brightness temperature)
+* surface cyclones (sea level pressure)
+* mid-level cyclones (500 hPa geopotential height)
+* tropical cyclones (sea level pressure, surface precipitation accumulation, 850 hPa temperature, cloud brightness temperature)
+* cut-off lows (500 hPa geopotential height, 850 hPa temperature, 850 hPa eastward wind speed, 850 hPa northward wind speed, eastward wind speed at 200 hPa)
+* anticyclones (sea level pressure)
+* jet streams (eastward wind speed at 200 hPa, northward wind speed at 200 hPa)
+* atmospheric rivers (northward integrated vapor flux, eastward integrated vapor flux)
+* equatorial waves (surface precipitation accumulation)
+
+The variables in brackets indicate the necessary fields for identifying the phenomena. All input variables must have the same temporal and spatial resolution and the dimensions must be [time, lat, lon]. MOAAP is not able to track phenomena on irregular grids.
+
+All relevant functions are in the [Tracking_Functions.py](https://github.com/AndreasPrein/MOAAP/blob/main/Tracking_Functions.py) python program. We currently work on a reference paper that describes the code and exemplifies its usage. A pre-print of the paper can be accessed [here](https://www.authorea.com/users/489196/articles/621516-the-multi-scale-interactions-of-atmospheric-phenomenon-in-extreme-and-mean-precipitation).
 
 # Usage
 
-**`MultiObjectIdentification(DATA_all, Lon, Lat, Time, dT, Mask, **kwargs)`**
-
-`DATA_all` \
-    numpay.array [time, lat, lon, variable] \
-    the order of variables has to be V850, U850, T850, Q850, SLP, IVTE, IVTN, PR, Tb \
-    - V850 ... 850 hPa zonal windspeed [m/s] \
-    - U850 ... 850 hPa meridional windspeed [m/s] \
-    - T850 ... 850 hPa air temperature [K] \
-    - Q850 ... 850 hPa water vapor mixing ratio [g/kg] \
-    - SLP  ... pressure at sea level [Pa] \
-    - IVTE ... zonal integrated vapor transport [kg m-1 s-1] \
-    - IVTN ... meridional integrated vapor transport [kg m-1 s-1] \
-    - PR   ... precipitation at the surface [mm/time] with time being the temporal resolution of the data (e.g., hour) \
-    - Tb   ... brightness temperature [K]
+**`moaap(Lon, Lat, Time, dT, Mask, **kwargs)`**
 
 `Lon`\
 numpay.array [lat, lon]\                
@@ -42,6 +44,19 @@ mask with dimensions [lat,lon] defining the analysis region as `1` and the backg
 
 ****kwargs**
 
+    v850 = None                    850 hPa zonal wind speed [m/s]
+    u850 = None                    850 hPa meridional wind speed [m/s]
+    t850 = None                    850 hPa air temperature [K]
+    q850 = None                    850 hPa mixing ratio [g/kg]
+    slp = None                     sea level pressure [Pa]
+    ivte = None                    zonal integrated vapor transport [kg m-1 s-1]
+    ivtn = None                    meridional integrated vapor transport [kg m-1 s-1]
+    z500 = None                    geopotential height [gpm]
+    v200 = None                    200 hPa zonal wind speed [m/s]
+    u200 = None                    200 hPa meridional wind speed [m/s]
+    pr   = None                    accumulated surface precipitation [mm/time]
+    tb   = None                    brightness temperature [K]
+
     DataName = ''                  string - name of the processed dataset
     OutputFolder=''                string  - output directory path
     SmoothSigmaP = 0               float - standard deviation of Gaussian filter for precipitation smoothing
@@ -54,7 +69,7 @@ mask with dimensions [lat,lon] defining the analysis region as `1` and the backg
     MinTimeCY = 12                 integer - minimum lifetime of cyclone [hours]
     MaxPresAnCY = -8               float - pressure threshold for cyclone anomaly [hPa]
     MinTimeACY = 12                integer - minimum lifetime of anticyclone [hours]
-    MinPresAnACY = 6               float - pressure threshold for anti cyclone anomaly [hPa]
+    MinPresAnACY = 6               float - pressure threshold for anti-cyclone anomaly [hPa]
     MinAreaFR = 50000              float - minimum size of frontal zones [km2]
     front_treshold = 1             float - frontal parameter threshold for masking frontal zones []
     SmoothSigmaC = 0               float - standard deviation of Gaussian filter for brightness temperatures []
@@ -65,7 +80,7 @@ mask with dimensions [lat,lon] defining the analysis region as `1` and the backg
     MinTimeIVT = 9                 integer - minimum lifetime of ARs [hours]
     AR_MinLen = 2000               float - minimum length of an AR [km]
     AR_Lat = 20                    float - absolute latitude of an AR centroid (ARs have to be poleward of this latitude) [|degrees|]
-    AR_width_lenght_ratio = 2      float - minimum length to width ratio of ARs []
+    AR_width_lenght_ratio = 2      float - minimum length-to-width ratio of ARs []
     TC_Pmin = 995                  float - minimum pressure for tropical cyclone (TC) detection [hPa]
     TC_lat_genesis = 35            float - maximum latitude (absolute value) for TC genesis [|degree|]
     TC_lat_max = 60                float - maximum latitude for TC existence [|degree|]
@@ -81,37 +96,41 @@ mask with dimensions [lat,lon] defining the analysis region as `1` and the backg
 
 # Output
 
-The `MultiObjectIdentification` function does not return any results but rather stores the outputs in the `OutputFolder` that can be provided as a keyword (default is the working directory).
+    object_split                   directory that contains information about the history of phenomena
+                                   (e.g., if they split off or merged with other phenomena). This output 
+                                   is still experimental and should be used with caution.
+
+The `moaap` function stores multiple files into the `OutputFolder`. The `OutputFolder` can be set as a keyword (the default is the working directory).
 
 The following output files are written:
 
 * NetCDF file that contains all objects (integer labeled masks) and original fields that are thresholded. This file can be used to calculate all phenomena characteristics if the user desires.\
 \
-`YYYYMM`_`DataName`_ObjectMasks_dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.nc
+`YYYYMM`_`DataName`_ObjectMasks_`DataName`_dt-`dT`h_MOAAP-masks.nc
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified anticyclones.\
 \
-ACY_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+ACY_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified mesoscale cloud fields.\
 \
-Clouds_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+Clouds_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified cyclones (tropical and extratropical).\
 \
-CY_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+CY_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified IVT objects (ARs are a subset of these objects).\
 \
-IVT_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+IVT_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified moisture stream objects. Moisture streams are derived from 850 hPa horizontal moisture flux and can be used as a proxy for identifying ARs if IVT is not available from the model output.\
 \
-MS850_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+MS850_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the characteristics of all identified mesoscale precipitation areas (MCSs are a subset of these).\
 \
-PR_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTimeIVT`_ARL-`AR_MinLen`_CYt-`MinTimeCY`_FRA-`MinAreaFR`_CLS-`SmoothSigmaC`_CLT-`Cthreshold`_CLt-`MinTimeC`_CLA-`MinAreaC`_IVTTr-`IVTtrheshold`_IVTt-`MinTimeIVT`.pkl
+PR_`YYYYMM`_`DataName`_dt-`dT`h_MOAAP-masks.pkl
 
 
 * [Python pickle](https://docs.python.org/3/library/pickle.html) file that contains the tracks (time, lat, lon of pressure center) of all tropical cyclones.\
@@ -121,8 +140,8 @@ PR_`YYYYMM`_`DataName`dt-`dT`h_PRTr-`Pthreshold`_PRS-`SmoothSigmaP`_ARt-`MinTime
 
 # Important notes
 
-We recommend that the temporal resolution of the input data must be at least 3-hourly for variables related to MCS tracking (brightness temperature and precipitation) and at least 6-hourly for all other variables. Higher temporal resolution will result in better performance of tracking objects. 
+We recommend that the temporal resolution of the input data must be at least 3-hourly for variables related to MCS tracking (brightness temperature and precipitation) and at least 6-hourly for all other variables. A higher temporal resolution will result in better performance of tracking objects. 
 
 The current version of MOAAP only identifies but does not track frontal zones since those are often short-lived, fast moving, skinny features that are hard to track even at hourly output frequencies. Model output at ~10 minute intervals would be needed to follow fronts over time.
 
-Some of the climatological object characteristics have known biases such as high frontal frequencies in areas of complex topography. Those biases are discussed in the MOAAP reference paper that will be shared here once it is submitted.
+Some of the climatological object characteristics have known biases such as high frontal frequencies in areas of complex topography. Those biases are discussed in the MOAAP reference paper which will be shared here once it is submitted.
